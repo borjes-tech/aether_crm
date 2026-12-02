@@ -1,76 +1,92 @@
-# Aether CRM
+<p align="center">
+  <img src="./assets/crm.svg" alt="Aether CRM" width="96">
+</p>
 
-Customer Relationship Management for Aether — twelve **Rust → WASM** plugins. Identity is **party-owned**; pipeline history is **append-only** (`pipeline_event`); a **won deal** emits `deal_won` for a later hand-off to `erp_selling`.
+<h1 align="center">Aether CRM</h1>
 
-Per-plugin design: each `./<name>/docs/design.md`.
+<p align="center">
+  <strong>Leads, deals, customers, activities, SLA, campaigns and reporting, with one identity per person and a pipeline history that is never rewritten.</strong><br>
+  12 plugins on the Aether platform. Start with the pipeline, add the rest as you grow.
+</p>
 
-## Spine
+---
 
-1. **Party owns identity** — leads/deals/customers link to `party`; CRM does not invent a second contact/org store.
-2. **Append-only stage history** — `crm.pipeline_event` records enter/convert/win/lose/reopen; current stage is a pointer.
-3. **Explicit close paths** — `win_deal` / `lose_deal` / `lose_lead` / `convert` (not free stage edits into terminal kinds).
-4. **Idempotent convert** — default returns the existing deal; `if_converted` / `create_another` control retries.
-5. **Selling hand-off** — `deal_won` is the event boundary; quotations/orders are not in this workspace.
+## Why teams choose it
 
-## Plugins
+| | |
+|---|---|
+| **One identity per contact** | Leads, deals and customers link to `party` from the base workspace. CRM never keeps a second contact or organisation store. |
+| **A pipeline history you can show** | Every stage entry, conversion, win, loss and reopen is an append-only `pipeline_event`. The current stage is only a pointer. |
+| **Explicit close paths** | `win_deal`, `lose_deal`, `lose_lead` and `convert` close things. Terminal stages are not reachable by free stage edits. |
+| **Safe retries** | Converting a lead is idempotent: by default it returns the deal that already exists, with options to create another. |
+| **Clean hand-off to selling** | A won deal emits `deal_won`. Quotations and orders live in `erp_selling`. |
+| **Modular** | Three phases of plugins. Install only the ones you need. |
 
-### Phase A — identity & pipeline
+## What it covers
 
-| Plugin | Role | Design |
+**Identity and pipeline (phase A)**
+Sources, industries, lost reasons, tags, territories, teams, pipelines and stages. A customer 360 view over `party`. Leads with convert to deal, deals with lines and win, lose and reopen, and tasks, meetings and call activities.
+
+**Response and channels (phase B)**
+Response-time SLA policies and first-response clocks, a call log, and email or messaging threads on leads and deals.
+
+**Growth and targets (phase C)**
+Campaigns with UTM attribution, inbound forms that create leads or deals, team and rep quotas against won revenue, and funnel, conversion and stage-duration metrics.
+
+## The plugins (12)
+
+### Phase A: identity and pipeline
+
+| Plugin | What it does | Design |
 |---|---|---|
-| `crm` | Masters: source, industry, lost reason, tag, territory, team, pipeline, stage, company settings, `pipeline_event` | [docs](./crm/docs/design.md) |
-| `crm_customer` | Customer 360 overlay on `party` | [docs](./crm_customer/docs/design.md) |
-| `crm_lead` | Leads + idempotent convert → deal | [docs](./crm_lead/docs/design.md) |
-| `crm_deal` | Deals, lines, win/lose/reopen | [docs](./crm_deal/docs/design.md) |
-| `crm_activity` | Tasks / meetings / call-activities | [docs](./crm_activity/docs/design.md) |
+| [`crm`](./crm) | Sources, industries, lost reasons, tags, territories, teams, pipelines, stages, `pipeline_event` | [design](./crm/docs/design.md) |
+| [`crm_customer`](./crm_customer) | Customer 360 overlay on `party`: segment, owner, territory, lifecycle | [design](./crm_customer/docs/design.md) |
+| [`crm_lead`](./crm_lead) | Unqualified prospects and idempotent convert to deal | [design](./crm_lead/docs/design.md) |
+| [`crm_deal`](./crm_deal) | Opportunities, lines, win, lose and reopen | [design](./crm_deal/docs/design.md) |
+| [`crm_activity`](./crm_activity) | Tasks, meetings and call activities | [design](./crm_activity/docs/design.md) |
 
-### Phase B — response & channels
+### Phase B: response and channels
 
-| Plugin | Role | Design |
+| Plugin | What it does | Design |
 |---|---|---|
-| `crm_sla` | SLA policies and first-response clocks | [docs](./crm_sla/docs/design.md) |
-| `crm_call` | Call log | [docs](./crm_call/docs/design.md) |
-| `crm_comms` | Email/messaging threads on lead/deal | [docs](./crm_comms/docs/design.md) |
+| [`crm_sla`](./crm_sla) | Response-time policies and clocks | [design](./crm_sla/docs/design.md) |
+| [`crm_call`](./crm_call) | Phone call records linked to parties, leads and deals | [design](./crm_call/docs/design.md) |
+| [`crm_comms`](./crm_comms) | Email and messaging threads on leads and deals | [design](./crm_comms/docs/design.md) |
 
-### Phase C — growth & targets
+### Phase C: growth and targets
 
-| Plugin | Role | Design |
+| Plugin | What it does | Design |
 |---|---|---|
-| `crm_campaign` | Campaigns + UTM membership | [docs](./crm_campaign/docs/design.md) |
-| `crm_intake` | Inbound forms → lead/deal | [docs](./crm_intake/docs/design.md) |
-| `crm_target` | Quotas / attainment | [docs](./crm_target/docs/design.md) |
-| `crm_report` | Funnels and conversion metrics | [docs](./crm_report/docs/design.md) |
-
-## Depends on base
-
-Load from the **base** workspace first:
-
-`currency` → `country` → `party` → `company` → `number_sequence`
-
-Also used where declared: `calendar` (`crm_sla`).
+| [`crm_campaign`](./crm_campaign) | Campaigns and UTM attribution | [design](./crm_campaign/docs/design.md) |
+| [`crm_intake`](./crm_intake) | Inbound forms and website-to-lead (or deal) creation | [design](./crm_intake/docs/design.md) |
+| [`crm_target`](./crm_target) | Team and rep quotas versus won revenue | [design](./crm_target/docs/design.md) |
+| [`crm_report`](./crm_report) | Pipeline funnels, conversion rates and stage-duration metrics | [design](./crm_report/docs/design.md) |
 
 ## Outside this workspace
 
 | Concern | Where |
 |---|---|
-| Quotations / sales orders | Later `erp_selling` (listen for `crm_deal.deal_won`) |
-| Invoicing / GL | Accounting |
-| Helpdesk / appointments | Separate suites |
+| Quotations and sales orders | [`erp_selling`](../erp/erp_selling), which listens for `crm_deal.deal_won` |
+| Invoicing and general ledger | [Accounting](../accounting) |
+| Helpdesk and appointments | Separate suites |
 
-## Load order
+## Getting started
+
+Load the base workspace first: `currency` → `country` → `party` → `company` → `number_sequence`, plus `calendar` before `crm_sla`.
 
 ```text
-base: currency → country → party → company → number_sequence
-(+ calendar before crm_sla)
-
-Phase A:
-  crm → crm_customer → crm_deal → crm_lead → crm_activity
-
-Phase B:
-  crm_sla → crm_call → crm_comms
-
-Phase C:
-  crm_campaign → crm_intake → crm_target → crm_report
+Phase A:  crm → crm_customer → crm_deal → crm_lead → crm_activity
+Phase B:  crm_sla → crm_call → crm_comms
+Phase C:  crm_campaign → crm_intake → crm_target → crm_report
 ```
 
-`crm_lead` depends on `crm_deal` for convert (`create_deal`). Prefer loading `crm_deal` before `crm_lead`.
+`crm_lead` depends on `crm_deal` for convert, so load `crm_deal` before `crm_lead`. The members of the workspace are declared in [`workspace.toml`](./workspace.toml).
+
+## Documentation
+
+- **Design:** each plugin keeps its design next to its code, in `<plugin>/docs/design.md`.
+- **Changes:** see [`CHANGELOG.md`](./CHANGELOG.md).
+
+## Status
+
+Version 0.1.0. Licensed under the Business Source License 1.1, see [`LICENSE`](./LICENSE).
