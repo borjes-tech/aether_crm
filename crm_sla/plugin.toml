@@ -8,7 +8,7 @@ long_description = """
 Response-time policies and clocks on leads and deals. Written in Rust.
 See docs/design.md in this plugin (crm_sla/docs/design.md).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Börje's Tech", email = "info@borjestech.com" }]
 dependencies = ["crm", "crm_lead", "crm_deal", "calendar"]
 capabilities = ["db::query", "db::mutate", "events::emit", "events::subscribe", "plugins::call"]
 access_models = [

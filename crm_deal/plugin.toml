@@ -8,7 +8,7 @@ long_description = """
 Opportunities, lines, append-only pipeline events, win and lose. Written in Rust.
 See docs/design.md in this plugin (crm_deal/docs/design.md).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Börje's Tech", email = "info@borjestech.com" }]
 dependencies = ["crm", "crm_customer", "party", "company", "currency", "base_ui"]
 capabilities = ["db::query", "db::mutate", "events::emit", "events::subscribe", "plugins::call"]
 access_models = [

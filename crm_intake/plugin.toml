@@ -8,7 +8,7 @@ long_description = """
 Inbound forms and website-to-lead (or deal) creation. Written in Rust.
 See docs/design.md in this plugin (crm_intake/docs/design.md).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Börje's Tech", email = "info@borjestech.com" }]
 dependencies = ["crm", "crm_lead", "crm_deal", "company"]
 capabilities = ["db::query", "db::mutate", "events::emit", "plugins::call"]
 access_models = [

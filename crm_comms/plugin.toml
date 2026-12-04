@@ -8,7 +8,7 @@ long_description = """
 Email and messaging threads on leads and deals via kernel messaging. Written in Rust.
 See docs/design.md in this plugin (crm_comms/docs/design.md).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Börje's Tech", email = "info@borjestech.com" }]
 dependencies = ["crm_lead", "crm_deal", "crm_sla"]
 capabilities = ["db::query", "db::mutate", "events::emit", "plugins::call"]
 access_models = [

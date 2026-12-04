@@ -8,7 +8,7 @@ long_description = """
 Campaigns and UTM attribution on leads and deals. Written in Rust.
 See docs/design.md in this plugin (crm_campaign/docs/design.md).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Börje's Tech", email = "info@borjestech.com" }]
 dependencies = ["crm_lead", "crm_deal", "party"]
 capabilities = ["db::query", "db::mutate", "events::emit", "plugins::call"]
 access_models = [

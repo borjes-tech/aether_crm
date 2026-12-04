@@ -8,7 +8,7 @@ long_description = """
 Team and rep quotas versus won revenue. Written in Rust.
 See docs/design.md in this plugin (crm_target/docs/design.md).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Börje's Tech", email = "info@borjestech.com" }]
 dependencies = ["crm", "crm_deal", "company", "currency"]
 capabilities = ["db::query", "db::mutate", "events::emit", "plugins::call"]
 access_models = [

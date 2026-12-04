@@ -8,7 +8,7 @@ long_description = """
 Customer 360 overlay on party: segment, owner, territory, lifecycle. Written in Rust.
 See docs/design.md in this plugin (crm_customer/docs/design.md).
 """
-authors = [{ name = "Aether", email = "hello@aether.local" }]
+authors = [{ name = "Börje's Tech", email = "info@borjestech.com" }]
 dependencies = ["crm", "party", "company", "base_ui"]
 capabilities = ["db::query", "db::mutate", "events::emit", "events::subscribe", "plugins::call"]
 access_models = [
